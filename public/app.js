@@ -73,7 +73,7 @@ function addControl(parent, label, index, options) {
     title.textContent = label;
     row.append(title);
     let control;
-    if (Array.isArray(options)) {
+    if (typeof options?.[0] === "string") {
         control = document.createElement("select");
         options.forEach((entry, i) => control.add(new Option(entry, i)));
     } else {

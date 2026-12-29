@@ -1,5 +1,5 @@
 const cachePrefix = `vocal-cleaner-2-web:${self.registration.scope}:`;
-const cacheName = cachePrefix + "2";
+const cacheName = cachePrefix + "3";
 const paths = [
     "./", "./index.html", "./style.css", "./app.js", "./audio.js", "./presets.js",
     "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./worker.js", "./engine.js",
