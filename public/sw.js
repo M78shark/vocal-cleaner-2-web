@@ -1,9 +1,9 @@
 const cachePrefix = `vocal-cleaner-2-web:${self.registration.scope}:`;
-const cacheName = cachePrefix + "3";
+const cacheName = cachePrefix + "4";
 const paths = [
     "./", "./index.html", "./style.css", "./app.js", "./audio.js", "./presets.js",
     "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./worker.js", "./engine.js",
-    "./engine/vc2.wasm", "./engine/weights.bin", "./engine/DeepFilterNet3_onnx.tar.gz",
+    "./mp3.js", "./vendor/lamejs/lame.min.js", "./engine/vc2.wasm", "./engine/weights.bin", "./engine/DeepFilterNet3_onnx.tar.gz",
     ...["index", "wasi", "fd", "fs_mem", "fs_opfs", "wasi_defs", "debug", "strace"].map(
         name => `./vendor/dist/${name}.js`)
 ];

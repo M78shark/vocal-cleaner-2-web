@@ -10,9 +10,11 @@ const amount = byId("amount");
 const progress = byId("progress");
 const cancel = byId("cancel");
 const save = byId("save");
+const saveMp3 = byId("save-mp3");
 const advanced = byId("advanced");
 let audio;
 let output;
+let mp3Output;
 let sourceURL;
 let outputURL;
 let sourceName;
@@ -34,6 +36,7 @@ function refresh() {
     byId("original").disabled = !audio || loading || !!worker;
     byId("processed").disabled = !output || loading || !!worker;
     save.disabled = !output || loading || !!worker;
+    saveMp3.disabled = !mp3Output || loading || !!worker;
     cancel.hidden = !worker;
     progress.hidden = !worker;
     preset.disabled = !!worker;
@@ -52,6 +55,7 @@ function clearOutput() {
     if (outputURL) URL.revokeObjectURL(outputURL);
     outputURL = null;
     output = null;
+    mp3Output = null;
 }
 
 function syncControls() {
@@ -211,10 +215,12 @@ processButton.addEventListener("click", () => {
             if (data.type === "output") {
                 clearOutput();
                 output = encodeWav(data.output, audio.sampleRate);
+                mp3Output = data.mp3;
                 plotSpectrum(audio.samples, audio.sampleRate, data.output);
                 outputURL = URL.createObjectURL(output);
                 stopWorker();
-                status("処理完了。処理後の音声を試聴・保存できます。");
+                status(mp3Output ? "処理完了。WAV または MP3 で保存できます。" :
+                    "処理完了。MP3 に変換できなかったため、WAV で保存してください。");
             }
         };
         worker.onerror = () => {
@@ -248,21 +254,29 @@ async function preview(url, label) {
 }
 byId("original").addEventListener("click", () => preview(sourceURL, "A"));
 byId("processed").addEventListener("click", () => preview(outputURL, "B"));
-save.addEventListener("click", async () => {
-    const filename = `${sourceName}-VC2.wav`;
-    const file = new File([output], filename, { type: "audio/wav" });
+save.addEventListener("click", () => shareAudio(output, "wav"));
+saveMp3.addEventListener("click", () => shareAudio(mp3Output, "mp3"));
+
+async function shareAudio(blob, extension) {
+    if (!blob) return;
+    const filename = `${sourceName}-VC2.${extension}`;
+    const file = new File([blob], filename, { type: blob.type });
     if (navigator.canShare?.({ files: [file] })) {
-        try { await navigator.share({ files: [file] }); }
-        catch (error) { if (error.name !== "AbortError") download(filename); }
-    } else download(filename);
-});
-function download(filename) {
+        try {
+            await navigator.share({ files: [file] });
+            return;
+        } catch (error) {
+            if (error.name === "AbortError") return;
+        }
+    }
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.href = outputURL;
+    link.href = url;
     link.download = filename;
     document.body.append(link);
     link.click();
     link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
 if ("serviceWorker" in navigator) {

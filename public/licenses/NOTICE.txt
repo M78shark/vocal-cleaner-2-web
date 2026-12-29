@@ -17,3 +17,8 @@ https://github.com/WebAssembly/wasi-sdk/tree/wasi-sdk-30
 
 The Studio Mikasagawa DeReverb weights are a separate project asset. Their
 inclusion does not place them under DeepFilterNet's license.
+
+MP3 encoding uses lamejs 1.2.1 by Alex Zhukov (LGPL-3.0).
+https://github.com/zhuker/lamejs
+License and JavaScript source: vendor/lamejs/LICENSE and vendor/lamejs/source.tar.gz.
+The browser bundle adds an ES module export to the upstream minified script.
