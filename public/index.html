@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08121a">
+  <meta name="description" content="端末内で音声のノイズや残響を減らす Studio Mikasagawa の Web アプリ。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>Vocal Cleaner 2</title>
+</head>
+<body>
+  <main>
+    <header class="face-header">
+      <p class="brand">Studio Mikasagawa</p>
+      <h1>Vocal Cleaner <span>2</span></h1>
+      <span class="format" id="format">MONO</span>
+      <label class="preset-label">プリセット <select id="preset"></select></label>
+    </header>
+    <div class="top-rack">
+      <section class="amount" aria-labelledby="amount-label">
+        <div class="dial" id="dial" aria-hidden="true"><i id="needle"></i></div>
+        <label id="amount-label" for="amount">AMOUNT</label>
+        <output id="amount-value" for="amount">80%</output>
+        <input id="amount" type="range" min="0" max="100" value="80" aria-label="ノイズ除去量">
+      </section>
+      <section class="analyzer" aria-labelledby="spectrum-title">
+        <div class="legend"><h2 id="spectrum-title">SPECTRUM</h2><span class="input-key">IN</span><span class="output-key">OUT</span></div>
+        <canvas id="spectrum" width="620" height="240" role="img" aria-label="入力と処理後の周波数スペクトラム"></canvas>
+      </section>
+    </div>
+    <div id="advanced" class="processor-rack"></div>
+
+    <section class="transport" aria-labelledby="audio-title">
+      <h2 id="audio-title">音声ファイル</h2>
+      <div class="actions">
+        <label class="button file"><input id="file" type="file" accept="audio/*,.m4a,.wav,.mp3"><span>音声を選ぶ</span></label>
+        <button class="primary" id="process" disabled>音声をきれいにする</button>
+        <button id="cancel" hidden>中止</button>
+      </div>
+      <p id="filename" class="file-name"></p>
+      <p class="muted">5分以内・100 MB 以下。ステレオはモノラルになります。音声は端末内で処理します。</p>
+      <progress id="progress" max="1" hidden aria-label="処理の進捗"></progress>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="transport" aria-labelledby="compare-title">
+      <h2 id="compare-title">試聴と保存</h2>
+      <div class="actions">
+        <button id="original" disabled>A 原音</button>
+        <button id="processed" disabled>B 処理後</button>
+        <button id="save" disabled>WAV を保存</button>
+      </div>
+      <audio id="player" controls preload="none" hidden aria-label="原音・処理後の再生"></audio>
+    </section>
+
+    <footer id="offline" class="muted">初回は処理エンジンの読み込みに通信が必要です。</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

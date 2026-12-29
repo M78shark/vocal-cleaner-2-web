@@ -1,0 +1,14 @@
+{
+  "name": "Vocal Cleaner 2",
+  "short_name": "Vocal Cleaner 2",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "ja",
+  "background_color": "#08121a",
+  "theme_color": "#08121a",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

@@ -1,0 +1,19 @@
+Vocal Cleaner 2 Web — Studio Mikasagawa
+
+DeepFilterNet 0.5.6 and the DeepFilterNet3 model are distributed under MIT
+or Apache-2.0. See engine/LICENSE-MIT and engine/LICENSE-APACHE.
+Source: https://github.com/Rikorose/DeepFilterNet
+Citation: Schröter, Rosenkranz, Escalante-B., and Maier, DeepFilterNet:
+Perceptually Motivated Real-Time Speech Enhancement, INTERSPEECH 2023.
+
+The browser WASI shim is @bjorn3/browser_wasi_shim 0.4.2, distributed under
+MIT or Apache-2.0. See vendor/LICENSE-MIT and vendor/LICENSE-APACHE.
+Source: https://github.com/bjorn3/browser_wasi_shim
+
+Cargo dependency notices and bundled license files are in Rust-dependencies.txt.
+Rust standard library notices are in this directory. C++ built with WASI SDK 30.0,
+which incorporates LLVM libc++, wasi-libc, and compiler runtime libraries.
+https://github.com/WebAssembly/wasi-sdk/tree/wasi-sdk-30
+
+The Studio Mikasagawa DeReverb weights are a separate project asset. Their
+inclusion does not place them under DeepFilterNet's license.
