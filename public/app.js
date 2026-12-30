@@ -204,7 +204,7 @@ processButton.addEventListener("click", () => {
     progress.removeAttribute("value");
     status("処理エンジンを準備しています…");
     try {
-        worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+        worker = new Worker(new URL("./worker.js?v=5", import.meta.url), { type: "module" });
         worker.onmessage = ({ data }) => {
             if (data.type === "started") status("音声を処理しています…");
             if (data.type === "progress") progress.value = data.progress;
